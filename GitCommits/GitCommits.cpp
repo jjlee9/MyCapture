@@ -63,9 +63,13 @@ int main()
                     if (found > untracked_l) {
                         untracked_l = static_cast<length_t>(found);
                     }
+                    untracked_v.emplace_back(str.substr(0, found), str.substr(found + 1));
+                }
+                else
+                {
+                    untracked_v.emplace_back(std::string(""), str);
                 }
 
-                untracked_v.emplace_back(str.substr(0, found), str.substr(found + 1));
                 std::cout << "untracked " << line << std::endl;
             }
         }
@@ -100,7 +104,6 @@ int main()
             }
             else
             {
-                modify_l = static_cast<length_t>(0);
                 modify_v.emplace_back(std::string(""), str);
             }
             std::cout << "modified " << str << std::endl;
@@ -144,17 +147,16 @@ int main()
     // os repository
     // std::cout << R"(set src_dir=g:\e1\src)" << std::endl;
     // ado repository
-    std::cout << R"(set src_dir=g:\e9Ap)" << std::endl;
+    std::cout << R"(set src_dir=g:\z5Ap)" << std::endl;
     // ado repository over one-drive
     // std::cout << R"(set src_dir=C:\Users\v-jialee\OneDrive - Microsoft\1280x720_outlook_stay_sign_in_not_in_view\atsrc)" << std::endl;
     // source directory ******
-
 
     // destination directory ******
     // os repository
     // std::cout << R"(set dst_dir=g:\e2\src)" << std::endl;
     // ado repository
-    std::cout << R"(set dst_dir=g:\eaAp)" << std::endl;
+    std::cout << R"(set dst_dir=h:\n1Ap)" << std::endl;
 
     // os repository over one-drive
     // std::cout << R"(set dst_dir=C:\Users\v-jialee\OneDrive - Microsoft\1280x720_outlook_stay_sign_in_not_in_view\src)" << std::endl;
@@ -173,8 +175,16 @@ int main()
     std::cout << std::endl;
 
     for (const auto& e : modify_v) {
-        std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(modify_l + 1) << (e.first + R"(")") <<
-            R"( "z:\)" << std::left << std::setw(modify_l + 1) << (e.first + R"(")") << " " << e.second << std::endl;
+        if (e.first.empty())
+        {
+            std::cout << R"(robocopy "%src_dir%)" << std::left << std::setw(modify_l + 2) << (e.first + R"(")") <<
+                R"( "z:)" << std::left << std::setw(modify_l + 2) << (e.first + R"(")") << " " << e.second << std::endl;
+        }
+        else
+        {
+            std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(modify_l + 1) << (e.first + R"(")") <<
+                R"( "z:\)" << std::left << std::setw(modify_l + 1) << (e.first + R"(")") << " " << e.second << std::endl;
+        }
     }
     std::cout << std::endl;
 
@@ -185,11 +195,27 @@ int main()
 
     for (const auto& e : untracked_v) {
         if (e.second.empty()) {
-            std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(untracked_l) << (e.first + R"(")") <<
-                R"( "z:\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") << " " << "/e" << std::endl;
+            if (e.first.empty())
+            {
+                std::cout << R"(robocopy "%src_dir%)" << std::left << std::setw(untracked_l + 2) << (e.first + R"(")") <<
+                    R"( "z:)" << std::left << std::setw(untracked_l + 2) << (e.first + R"(")") << " " << "/e" << std::endl;
+            }
+            else
+            {
+                std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") <<
+                    R"( "z:\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") << " " << "/e" << std::endl;
+            }
         } else {
-            std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(untracked_l) << (e.first + R"(")") <<
-                R"( "z:\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") << " " << e.second << std::endl;
+            if (e.first.empty())
+            {
+                std::cout << R"(robocopy "%src_dir%)" << std::left << std::setw(untracked_l + 2) << (e.first + R"(")") <<
+                    R"( "z:)" << std::left << std::setw(untracked_l + 2) << (e.first + R"(")") << " " << e.second << std::endl;
+            }
+            else
+            {
+                std::cout << R"(robocopy "%src_dir%\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") <<
+                    R"( "z:\)" << std::left << std::setw(untracked_l + 1) << (e.first + R"(")") << " " << e.second << std::endl;
+            }
         }
     }
 
